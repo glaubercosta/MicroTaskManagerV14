@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { dueStatus } from "./tasks";
+import { dueStatus, validateTitle, sortTasks, type Task } from "./tasks";
 
 describe("dueStatus", () => {
   const today = new Date("2026-07-11T12:00:00Z");
@@ -15,5 +15,26 @@ describe("dueStatus", () => {
   });
   it("returns 'upcoming' when due in the future", () => {
     expect(dueStatus("2026-07-12", today)).toBe("upcoming");
+  });
+});
+
+describe("validateTitle", () => {
+  it("rejects empty/whitespace titles", () => {
+    expect(validateTitle("   ").ok).toBe(false);
+  });
+  it("accepts a non-empty title", () => {
+    expect(validateTitle("Buy milk")).toEqual({ ok: true });
+  });
+});
+
+describe("sortTasks", () => {
+  const base = { id: "x", user_id: "u", list_id: null, status: "new", created_at: "" } as const;
+  it("orders by priority high→low, then earlier due_date first", () => {
+    const tasks: Task[] = [
+      { ...base, id: "a", title: "a", priority: "low", due_date: null },
+      { ...base, id: "b", title: "b", priority: "high", due_date: "2026-07-20" },
+      { ...base, id: "c", title: "c", priority: "high", due_date: "2026-07-12" },
+    ];
+    expect(sortTasks(tasks).map((t) => t.id)).toEqual(["c", "b", "a"]);
   });
 });
