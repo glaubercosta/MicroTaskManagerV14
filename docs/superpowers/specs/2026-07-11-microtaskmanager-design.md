@@ -51,6 +51,17 @@ categoria e status.
 - **RLS (Row Level Security)** garante que cada linha só é acessível pelo dono
   (`user_id`), mesmo que a UI falhe.
 
+### Ambiente de desenvolvimento (híbrido local → nuvem)
+
+- **Desenvolvimento:** Supabase local via CLI + Docker (`supabase start`).
+  Grátis, offline, isolado da nuvem.
+- **Schema versionado:** toda mudança de banco vira uma **migração SQL**
+  commitada no git (`supabase/migrations/`).
+- **Publicação:** `supabase db push` aplica as migrações no projeto Supabase
+  Cloud (plano Free). O app publicado aponta para a nuvem, permitindo acesso
+  de qualquer máquina.
+- **Pré-requisitos:** Docker Desktop e Supabase CLI instalados.
+
 ## 4. Modelo de dados
 
 ### Tabela `lists` (categorias)
