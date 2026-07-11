@@ -3,16 +3,27 @@
 
 # Dependências
 node_modules/
+/.pnp
+.pnp.*
 
 # Build / Next.js
 .next/
 out/
 dist/
+/build
+/coverage
+*.tsbuildinfo
+next-env.d.ts
 
 # Ambiente
 .env
 .env*.local
 
+# Deploy
+.vercel
+
 # Logs / SO
 *.log
+npm-debug.log*
 .DS_Store
+*.pem
