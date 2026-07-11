@@ -38,3 +38,15 @@ export async function deleteTask(id: string) {
   await supabase.from("tasks").delete().eq("id", id);
   revalidatePath("/");
 }
+
+export async function updatePriority(id: string, priority: string) {
+  const supabase = await createClient();
+  await supabase.from("tasks").update({ priority }).eq("id", id);
+  revalidatePath("/");
+}
+
+export async function updateDue(id: string, due: string) {
+  const supabase = await createClient();
+  await supabase.from("tasks").update({ due_date: due || null }).eq("id", id);
+  revalidatePath("/");
+}

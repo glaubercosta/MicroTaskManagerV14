@@ -12,7 +12,7 @@ describe("TaskItem", () => {
   it("renders the title and a high-priority badge", () => {
     render(<TaskItem task={task} today={new Date("2026-07-11T12:00:00Z")} />);
     expect(screen.getByText("Pagar boleto")).toBeInTheDocument();
-    expect(screen.getByText("Alta")).toBeInTheDocument();
+    expect(screen.getByTestId("priority-label")).toHaveTextContent("Alta");
   });
   it("marks a task due today", () => {
     render(<TaskItem task={task} today={new Date("2026-07-11T12:00:00Z")} />);
