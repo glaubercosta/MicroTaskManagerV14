@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { sortTasks, type Task } from "@/lib/domain/tasks";
 import { TabBar } from "@/components/TabBar";
+import { NewListForm } from "@/components/NewListForm";
 import { TaskForm } from "@/components/TaskForm";
 import { TaskItem } from "@/components/TaskItem";
 
@@ -25,6 +26,7 @@ export default async function Home({
     <main style={{ maxWidth: 640, margin: "40px auto", fontFamily: "sans-serif" }}>
       <h1>MicroTaskManager</h1>
       <TabBar lists={lists ?? []} activeId={activeId} />
+      <NewListForm />
       <TaskForm listId={activeId} />
       <ul style={{ listStyle: "none", padding: 0 }}>
         {sorted.map((t) => (
