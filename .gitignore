@@ -1,0 +1,18 @@
+# Superpowers (mockups de brainstorming, sessões locais)
+.superpowers/
+
+# Dependências
+node_modules/
+
+# Build / Next.js
+.next/
+out/
+dist/
+
+# Ambiente
+.env
+.env*.local
+
+# Logs / SO
+*.log
+.DS_Store
