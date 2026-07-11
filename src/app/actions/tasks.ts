@@ -7,6 +7,7 @@ export async function createTask(formData: FormData) {
   const title = String(formData.get("title") ?? "");
   const listId = (formData.get("list_id") as string) || null;
   const priority = (formData.get("priority") as string) || "medium";
+  const dueDate = (formData.get("due_date") as string) || null;
   if (!validateTitle(title).ok) return;
   const supabase = await createClient();
   const { data: userData } = await supabase.auth.getUser();
@@ -16,6 +17,7 @@ export async function createTask(formData: FormData) {
     title: title.trim(),
     list_id: listId,
     priority,
+    due_date: dueDate,
   });
   revalidatePath("/");
 }
