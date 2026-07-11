@@ -27,3 +27,9 @@ create policy "own lists" on public.lists
 
 create policy "own tasks" on public.tasks
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- Grant table privileges to the Supabase API roles (RLS still enforces per-user access
+-- for anon/authenticated; service_role bypasses RLS). Without these DML grants the API
+-- roles get "permission denied for table" errors.
+grant select, insert, update, delete on public.lists to anon, authenticated, service_role;
+grant select, insert, update, delete on public.tasks to anon, authenticated, service_role;
