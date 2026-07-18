@@ -1,20 +1,31 @@
-import { dueStatus, type Task, type Priority } from "@/lib/domain/tasks";
+import type { Task } from "@/lib/domain/tasks";
+import { PriorityDot } from "./PriorityDot";
+import { DueBadge } from "./DueBadge";
 import { TaskActions } from "./TaskActions";
-
-const PRIORITY_LABEL: Record<Priority, string> = { low: "Baixa", medium: "Média", high: "Alta" };
-const DUE_LABEL: Record<string, string> = {
-  overdue: "Atrasada", today: "Vence hoje", upcoming: "", none: "",
-};
+import { setStatus } from "@/app/actions/tasks";
+import styles from "./TaskItem.module.css";
 
 export function TaskItem({ task, today }: { task: Task; today: Date }) {
-  const due = dueStatus(task.due_date, today);
-  const dimmed = task.status === "done" || task.status === "canceled";
+  const done = task.status === "done" || task.status === "canceled";
+  const toggle = async () => {
+    "use server";
+    await setStatus(task.id, done ? "new" : "done");
+  };
   return (
-    <li style={{ opacity: dimmed ? 0.5 : 1, display: "flex", gap: 8, padding: "6px 0" }}>
-      <span data-testid="priority-label">{PRIORITY_LABEL[task.priority]}</span>
-      <span style={{ flex: 1 }}>{task.title}</span>
-      {DUE_LABEL[due] && <small>{DUE_LABEL[due]}</small>}
-      <TaskActions task={task} />
+    <li className={`${styles.block} ${done ? styles.dimmed : ""}`}>
+      <form action={toggle}>
+        <button
+          type="submit"
+          className={`${styles.checkbox} ${done ? styles.checked : ""}`}
+          aria-label={done ? "Reabrir tarefa" : "Concluir tarefa"}
+        />
+      </form>
+      <PriorityDot priority={task.priority} />
+      <span className={`${styles.title} ${done ? styles.done : ""}`}>{task.title}</span>
+      <DueBadge due={task.due_date} today={today} />
+      <span className={styles.actions}>
+        <TaskActions task={task} />
+      </span>
     </li>
   );
 }

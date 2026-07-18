@@ -8,14 +8,19 @@ const task: Task = {
   priority: "high", due_date: "2026-07-11", status: "new", created_at: "",
 };
 
+const today = new Date("2026-07-11T12:00:00Z");
+
 describe("TaskItem", () => {
-  it("renders the title and a high-priority badge", () => {
-    render(<TaskItem task={task} today={new Date("2026-07-11T12:00:00Z")} />);
+  it("renders the title", () => {
+    render(<TaskItem task={task} today={today} />);
     expect(screen.getByText("Pagar boleto")).toBeInTheDocument();
-    expect(screen.getByTestId("priority-label")).toHaveTextContent("Alta");
+  });
+  it("shows priority via an accessible label (dot, not text)", () => {
+    render(<TaskItem task={task} today={today} />);
+    expect(screen.getByLabelText("Prioridade alta")).toBeInTheDocument();
   });
   it("marks a task due today", () => {
-    render(<TaskItem task={task} today={new Date("2026-07-11T12:00:00Z")} />);
+    render(<TaskItem task={task} today={today} />);
     expect(screen.getByText(/hoje/i)).toBeInTheDocument();
   });
 });

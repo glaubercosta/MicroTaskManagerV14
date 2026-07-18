@@ -1,0 +1,33 @@
+.block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-block);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 9px;
+  list-style: none;
+}
+.block:hover { background: var(--bg-block-hov); }
+.dimmed { opacity: 0.55; }
+.title { flex: 1; font-size: 14px; color: var(--text-2); }
+.done { color: var(--text-4); text-decoration: line-through; }
+.checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--cb-border);
+  background: transparent;
+  flex: none;
+  cursor: pointer;
+}
+.checkbox.checked { background: var(--cb-done); border-color: var(--cb-done); }
+.actions {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.block:hover .actions,
+.block:focus-within .actions {
+  opacity: 1;
+}
