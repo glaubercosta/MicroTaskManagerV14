@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { dueStatus, validateTitle, sortTasks, type Task } from "./tasks";
+import { dueStatus, validateTitle, sortTasks, formatDueShort, type Task } from "./tasks";
 
 describe("dueStatus", () => {
   const today = new Date("2026-07-11T12:00:00Z");
@@ -36,5 +36,11 @@ describe("sortTasks", () => {
       { ...base, id: "c", title: "c", priority: "high", due_date: "2026-07-12" },
     ];
     expect(sortTasks(tasks).map((t) => t.id)).toEqual(["c", "b", "a"]);
+  });
+});
+
+describe("formatDueShort", () => {
+  it("formats an ISO date as DD/MM", () => {
+    expect(formatDueShort("2026-07-18")).toBe("18/07");
   });
 });

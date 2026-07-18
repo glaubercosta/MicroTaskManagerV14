@@ -37,3 +37,8 @@ export function sortTasks(tasks: Task[]): Task[] {
     return 0;
   });
 }
+
+export function formatDueShort(due: string): string {
+  const [, month, day] = due.split("-");
+  return `${day}/${month}`;
+}
