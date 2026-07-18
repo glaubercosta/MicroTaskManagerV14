@@ -21,7 +21,6 @@ A tela de **login** recebe tratamento simples mas coerente com a casca.
 
 ### Fora de escopo (YAGNI)
 
-- Tema claro (o app força tema escuro por ora; tokens ficam preparados para adicionar depois).
 - Painel de detalhe de tarefa / notas / subtarefas.
 - Drag-and-drop, atalhos de teclado avançados, paleta de comandos.
 - Responsividade mobile refinada — o layout é fluido e usável em telas estreitas,
@@ -40,7 +39,10 @@ A tela de **login** recebe tratamento simples mas coerente com a casca.
   estados de foco/interativos). Sinais semânticos (vencimento) usam âmbar/vermelho
   dessaturados.
 
-## Design tokens (tema escuro, via CSS custom properties em `globals.css`)
+## Design tokens (CSS custom properties em `globals.css`)
+
+Escuro é o **padrão** (base `:root`); o tema claro espelha os mesmos nomes de token
+via `:root[data-theme="light"]`. O toggle alterna o atributo `data-theme` no `<html>`.
 
 ```css
 :root {
@@ -79,6 +81,33 @@ A tela de **login** recebe tratamento simples mas coerente com a casca.
   --radius-lg: 12px;  /* painéis */
   --radius-pill: 999px;
 }
+
+/* tema claro — mesmos nomes de token, valores espelhados */
+:root[data-theme="light"] {
+  --bg-page:      #ffffff;
+  --bg-surface:   #f7f7f5;
+  --bg-block:     #ffffff;
+  --bg-block-hov: #f2f2f0;
+  --border:       #e6e6e2;
+  --divider:      #eeeeec;
+
+  --text-1: #1f1f1f;
+  --text-2: #37352f;
+  --text-3: #6b6b6b;
+  --text-4: #9a9a97;
+
+  --accent:      #6d55e0;  /* mais escuro que no dark p/ contraste sobre branco */
+  --accent-weak: #ece8fb;
+  --due-today:   #b8791f;
+  --due-overdue: #c0392b;
+
+  --prio-high: #c0392b;
+  --prio-med:  #8a8a8a;
+  --prio-low:  #cfcfcf;
+
+  --cb-border: #c8c8c4;
+  --cb-done:   #37352f;
+}
 ```
 
 - **Tipografia:** Geist Sans (já carregada via `next/font`, variável `--font-geist-sans`);
@@ -87,9 +116,13 @@ A tela de **login** recebe tratamento simples mas coerente com a casca.
   uppercase (`letter-spacing:.08em`).
 - **Espaçamento:** grid base de 4px. Gap entre blocos 9px; padding de bloco 12×14px;
   padding do conteúdo 30px topo / 24px laterais.
-- **Tema:** aplicar `color-scheme: dark` e definir os tokens no `:root`. Remover o
-  bloco `@media (prefers-color-scheme)` do template para forçar escuro por ora.
-  `<html lang>` deve mudar de `"en"` para `"pt-BR"` (o conteúdo é pt-BR).
+- **Tema:** escuro é o padrão (tokens no `:root` base); o claro é ativado por
+  `:root[data-theme="light"]`. Um `ThemeToggle` no menu da conta alterna `data-theme`
+  no `<html>` e **persiste a escolha em cookie** (para o server render aplicar o tema
+  correto sem flash; com fallback em localStorage). Remover o `@media
+  (prefers-color-scheme)` do template — a escolha é explícita, não automática — e
+  aplicar `color-scheme` conforme o tema ativo. `<html lang>` muda de `"en"` para
+  `"pt-BR"` (o conteúdo é pt-BR).
 
 ## Estrutura e componentes
 
@@ -97,8 +130,9 @@ A tela de **login** recebe tratamento simples mas coerente com a casca.
 
 Barra full-width no topo (`--bg-surface`, borda inferior `--divider`):
 marca à esquerda (rótulo "MicroTaskManager" + quadradinho `--accent` de 16px), espaço
-flexível, e à direita um **avatar da conta** (menu com sair — pode reusar a action de
-logout existente). Abaixo dela, o conteúdo centralizado.
+flexível, e à direita um **avatar da conta**, cujo menu contém o **toggle de tema
+(claro/escuro)** e sair (reusa a action de logout existente). Abaixo dela, o conteúdo
+centralizado.
 
 ### Seletor de listas — refatora `TabBar`
 
@@ -163,11 +197,11 @@ Sem redesenhar o fluxo — apenas aplicar a linguagem visual.
 ## Inventário de componentes
 
 **Novos:** `AppShell`/`TopBar`, `ListHeader`, `EmptyState`, `Switch` (toggle),
-`PriorityDot`, `DueBadge`.
+`PriorityDot`, `DueBadge`, `ThemeToggle`.
 **Refatorados:** `TabBar` (pílulas + "Todas"), `TaskForm` (quick-add inline),
 `TaskItem` (bloco + pontinho + due), `TaskActions` (revelar em hover),
 `NewListForm` (inline/popover a partir de "+ Nova lista").
-**Base:** `globals.css` (tokens + tema escuro forçado, `lang="pt-BR"`),
+**Base:** `globals.css` (tokens claro+escuro, escuro por padrão, `lang="pt-BR"`),
 remover sobras de `page.module.css`.
 
 ## Critérios de sucesso
