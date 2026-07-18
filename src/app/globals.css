@@ -1,34 +1,74 @@
+/* src/app/globals.css */
+
+/* Dark is the default theme (base :root). Light mirrors the same token names. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* surfaces */
+  --bg-page: #141414;
+  --bg-surface: #191919;
+  --bg-block: #1d1d1d;
+  --bg-block-hov: #222222;
+  --border: #2a2a2a;
+  --divider: #232323;
+
+  /* text */
+  --text-1: #f2f2f2;
+  --text-2: #e8e8e8;
+  --text-3: #8a8a8a;
+  --text-4: #6f6f6f;
+
+  /* accent + semantic */
+  --accent: #8b7cf6;
+  --accent-weak: #3a3550;
+  --due-today: #e0a24a;
+  --due-overdue: #c96565;
+
+  /* priority */
+  --prio-high: #c96565;
+  --prio-med: #9a9a9a;
+  --prio-low: #3d3d3d;
+
+  /* controls */
+  --cb-border: #4a4a4a;
+  --cb-done: #5b5b5b;
+
+  /* shape */
+  --radius-sm: 5px;
+  --radius: 9px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* spacing base */
+  --space: 4px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+:root[data-theme="light"] {
+  color-scheme: light;
 
-html {
-  height: 100%;
-}
+  --bg-page: #ffffff;
+  --bg-surface: #f7f7f5;
+  --bg-block: #ffffff;
+  --bg-block-hov: #f2f2f0;
+  --border: #e6e6e2;
+  --divider: #eeeeec;
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+  --text-1: #1f1f1f;
+  --text-2: #37352f;
+  --text-3: #6b6b6b;
+  --text-4: #9a9a97;
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --accent: #6d55e0;
+  --accent-weak: #ece8fb;
+  --due-today: #b8791f;
+  --due-overdue: #c0392b;
+
+  --prio-high: #c0392b;
+  --prio-med: #8a8a8a;
+  --prio-low: #cfcfcf;
+
+  --cb-border: #c8c8c4;
+  --cb-done: #37352f;
 }
 
 * {
@@ -37,13 +77,42 @@ body {
   margin: 0;
 }
 
+html,
+body {
+  max-width: 100vw;
+  min-height: 100%;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-2);
+  background: var(--bg-page);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* visible focus ring on every interactive element */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
   }
 }
