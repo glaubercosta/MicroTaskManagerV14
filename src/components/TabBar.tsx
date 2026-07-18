@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { NewListForm } from "./NewListForm";
+import styles from "./TabBar.module.css";
 
 export function TabBar({
   lists,
@@ -8,13 +10,25 @@ export function TabBar({
   activeId: string | null;
 }) {
   return (
-    <nav style={{ display: "flex", gap: 12, borderBottom: "1px solid #ddd", paddingBottom: 8 }}>
-      <Link href="/" style={{ fontWeight: activeId === null ? "bold" : "normal" }}>Todas</Link>
+    <nav className={styles.tabs}>
+      <Link href="/" className={`${styles.tab} ${activeId === null ? styles.active : ""}`}>
+        Todas
+      </Link>
       {lists.map((l) => (
-        <Link key={l.id} href={`/?list=${l.id}`} style={{ fontWeight: activeId === l.id ? "bold" : "normal" }}>
+        <Link
+          key={l.id}
+          href={`/?list=${l.id}`}
+          className={`${styles.tab} ${activeId === l.id ? styles.active : ""}`}
+        >
           {l.name}
         </Link>
       ))}
+      <details className={styles.new}>
+        <summary className={styles.newSummary}>+ Nova lista</summary>
+        <div className={styles.popover}>
+          <NewListForm />
+        </div>
+      </details>
     </nav>
   );
 }
