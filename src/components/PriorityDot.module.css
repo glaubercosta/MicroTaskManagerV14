@@ -1,0 +1,10 @@
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.high { background: var(--prio-high); }
+.medium { background: var(--prio-med); }
+.low { background: var(--prio-low); }
