@@ -1,0 +1,8 @@
+.badge {
+  font-size: 12px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.today { color: var(--due-today); }
+.overdue { color: var(--due-overdue); }
+.upcoming { color: var(--text-3); }
